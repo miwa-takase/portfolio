@@ -2,6 +2,7 @@ import { Fragment, useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Breadcrumb from "../components/Breadcrumb";
 import { usePageTitle } from "../lib/usePageTitle";
+import LighthouseDiagram from "../components/LighthouseDiagram";
 import MediaSlider from "../components/MediaSlider";
 import { APPS_BY_ID, appSlides, overviewLines, publicUrl } from "../data/apps";
 // import { canTryApp } from "../data/apps";
@@ -60,7 +61,10 @@ export default function AppWork() {
         </h1>
       </header>
 
-      <div className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-2">
+      {/* 構成図は横に広いので、概要の下に全幅で置く */}
+      <div
+        className={`grid grid-cols-1 gap-6 py-8 ${app.diagram ? "" : "lg:grid-cols-2"} ${app.highlights ? "items-start" : ""}`}
+      >
         {/* pt はメディアパネルの見出し（py-4）と行の高さを揃える */}
         <section className="app-work-panel card-surface rounded-xl px-6 pb-6 pt-4">
           <div className="text-sm tracking-widest text-muted">OVERVIEW</div>
@@ -73,7 +77,20 @@ export default function AppWork() {
             ))}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          {app.highlights && (
+            <ul className="mt-4 grid gap-2">
+              {app.highlights.map((item) => (
+                <li key={item} className="relative pl-5 text-sm text-paper-dim">
+                  <span aria-hidden="true" className="absolute left-0">
+                    -
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-2">
             {app.tech.map((tech) => (
               <span
                 key={tech}
@@ -118,28 +135,40 @@ export default function AppWork() {
           */}
         </section>
 
-        <section className="app-work-panel app-work-media overflow-hidden rounded-xl border border-line bg-ink-2">
-          <div className="flex items-center justify-between px-5 py-4">
-            <div className="text-sm tracking-widest text-muted">MEDIA</div>
-            <div className="text-sm tracking-widest text-muted">
-              {slides.length
-                ? `${Math.min(slideIndex + 1, slides.length)} / ${slides.length}`
-                : "WIP"}
+        {app.diagram === "lighthouse" ? (
+          <section className="app-work-panel card-surface rounded-xl px-6 pb-6 pt-4">
+            <h2 className="mb-4 text-sm tracking-widest text-muted">
+              ARCHITECTURE
+            </h2>
+            <LighthouseDiagram />
+            <p className="mt-4 text-xs text-muted">
+              ※ 社内向けのため、画面・実際の数値・リソース名は掲載していません
+            </p>
+          </section>
+        ) : (
+          <section className="app-work-panel app-work-media overflow-hidden rounded-xl border border-line bg-ink-2">
+            <div className="flex items-center justify-between px-5 py-4">
+              <div className="text-sm tracking-widest text-muted">MEDIA</div>
+              <div className="text-sm tracking-widest text-muted">
+                {slides.length
+                  ? `${Math.min(slideIndex + 1, slides.length)} / ${slides.length}`
+                  : "WIP"}
+              </div>
             </div>
-          </div>
-          {slides.length ? (
-            <MediaSlider
-              key={app.id}
-              slides={slides}
-              fallbackAlt={app.media?.alt ?? `${app.title} の画面`}
-              onIndexChange={handleSlideChange}
-            />
-          ) : (
-            <div className="aspect-video bg-ink p-5">
-              <div className="h-full w-full rounded-lg border border-dashed border-line-soft bg-panel/60" />
-            </div>
-          )}
-        </section>
+            {slides.length ? (
+              <MediaSlider
+                key={app.id}
+                slides={slides}
+                fallbackAlt={app.media?.alt ?? `${app.title} の画面`}
+                onIndexChange={handleSlideChange}
+              />
+            ) : (
+              <div className="aspect-video bg-ink p-5">
+                <div className="h-full w-full rounded-lg border border-dashed border-line-soft bg-panel/60" />
+              </div>
+            )}
+          </section>
+        )}
       </div>
 
       <nav className="flex justify-center border-t border-line-soft pb-2 pt-7">

@@ -118,7 +118,7 @@ function PublicNowPlaying() {
 /* ---- オーナー専用セットアップ（?setup）：一度だけ認可して refresh token を取得 ---- */
 function Setup({ refresh }: { refresh: string }) {
   if (refresh) {
-    const cmd = `cd works-portfolio/api\necho '${refresh}' | npx wrangler secret put SPOTIFY_REFRESH_TOKEN`;
+    const cmd = `cd works_portfolio/api\necho '${refresh}' | npx wrangler secret put SPOTIFY_REFRESH_TOKEN`;
     return (
       <div className="rounded-xl border border-line-soft bg-ink p-5 text-sm">
         <p className="mb-2 text-paper">✓ 認可できました</p>

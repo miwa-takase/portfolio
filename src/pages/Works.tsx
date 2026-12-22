@@ -44,7 +44,7 @@ export default function Works() {
         Applications
       </h1>
       <p className="mt-4 max-w-2xl text-base text-paper-dim">
-        カードから詳細へ進み、そこで作成したアプリの概要とや機能サンプルを確認できます
+        カードから詳細へ進み、そこで作成したアプリの概要や機能を確認できます
       </p>
 
       <div className="works-cards-area -mx-5 mt-5 px-5 pb-10 sm:-mx-7 sm:px-7">

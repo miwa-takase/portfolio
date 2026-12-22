@@ -17,6 +17,10 @@ export type App = {
   tech: string[];
   /** 概要文：1要素＝1行として <br /> 区切りで表示する */
   overview?: string[];
+  /** 主な機能・取り組み（概要の下に箇条書きで表示する） */
+  highlights?: string[];
+  /** 構成図（画面を載せられないアプリで、MEDIA の代わりに表示する） */
+  diagram?: "lighthouse";
   url?: string;
   media?: {
     /** スライド表示するメディア（1枚ずつ表示） */
@@ -36,26 +40,47 @@ export const OWNER = {
 export const APPS: App[] = [
   {
     id: "reomni",
-    title: "re-omni",
-    tech: ["Next.js 16", "Clerk", "AWS S3", "CloudFront", "SWR"],
+    title: "Re:Omni",
+    tech: [
+      "Next.js 16",
+      "FastAPI",
+      "Claude",
+      "ElevenLabs",
+      "pyannoteAI",
+      "ffmpeg",
+      "Clerk",
+      "ECS Fargate",
+      "S3",
+      "CloudFront",
+      "DynamoDB",
+    ],
     overview: [
-      "動画の字幕ファイルをAIで生成・多言語翻訳",
-      "コメント動画の文字起こしを支援",
+      "動画の文字起こし・翻訳・字幕編集・書き出しをひとつの画面で完結",
+      "AIが字幕の下書きを作り、人の手で仕上げる",
+    ],
+    highlights: [
+      "6言語の音声を話者ごとに文字起こしし、人名や曲名などの固有名詞も反映",
+      "15言語への一括翻訳と、訳文の確認・修正",
+      "AIがフィラーや言い直しを削って読みやすく整え、大事な語の強調や感情に合わせた演出を提案",
+      "タイムライン上で、字幕の表示時間・分割・話者を調整",
+      "話者・行・文字単位のスタイル設定と、使い回せるマイスタイル",
+      "話している語を、声に合わせてハイライト",
+      "字幕付き動画（横・縦）と、SRTファイルの書き出し",
     ],
     url: "https://reomni.proto.edgetech.jp",
     media: {
       slides: [
         {
           type: "video",
-          src: "/media/reomni-capture-1.mp4",
-          poster: "/media/reomni-capture-1-poster.jpg",
-          alt: "操作キャプチャ",
+          src: "/media/reomni-digest.mp4",
+          poster: "/media/reomni-digest-poster.jpg",
+          alt: "Re:Omni の紹介（一覧・編集・ハイライト・AI自動字幕・翻訳・書き出し）",
         },
         {
           type: "video",
-          src: "/media/reomni-capture-2.mp4",
-          poster: "/media/reomni-capture-2-poster.jpg",
-          alt: "操作キャプチャ",
+          src: "/media/reomni-ai-subtitle.mp4",
+          poster: "/media/reomni-ai-subtitle-poster.jpg",
+          alt: "AI自動字幕で字幕を整え、強調と感情に合わせた演出を付ける操作",
         },
       ],
     },
@@ -104,6 +129,32 @@ export const APPS: App[] = [
         },
       ],
     },
+  },
+  {
+    id: "lighthouse",
+    title: "lighthouse",
+    tech: [
+      "Python",
+      "AWS CDK",
+      "Lambda",
+      "EventBridge",
+      "S3",
+      "Athena",
+      "QuickSight",
+      "Secrets Manager",
+    ],
+    overview: [
+      "社内の複数アプリの利用状況を、毎日自動で集めて可視化",
+      "「開いた人」と「実際に使った人」を分け、改善の判断を支援",
+    ],
+    highlights: [
+      "アプリ横断で DAU / WAU / MAU を集計し、ひとつのダッシュボードに集約",
+      "アプリごとに「使った」とみなす操作を定義し、利用者・件数・利用率・継続率を算出",
+      "メールアドレスは保存せずハッシュだけを残し、アプリをまたぐ重複を除外",
+      "コマンド1回でアプリを登録でき、翌日にはグラフの色も含めて自動で反映",
+      "AWS の構成からダッシュボードの定義まで、すべてコードで管理",
+    ],
+    diagram: "lighthouse",
   },
   {
     id: "links",
